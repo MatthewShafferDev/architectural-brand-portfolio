@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PCI Enterprises — Brand Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #1a1612;
+      --surface: #231e1a;
+      --surface2: #2c2520;
+      --border: rgba(255,240,220,0.08);
+      --accent: #b87333;
+      --accent2: #d4914a;
+      --gold-grad: linear-gradient(135deg, #b87333, #e0aa6a, #b87333);
+      --text: #f2ede6;
+      --muted: #9a9088;
+      --card-hover: rgba(184,115,51,0.09);
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      overflow: hidden;
+    }
+
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .hero-clip {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0;
+      will-change: opacity;
+    }
+
+    .hero-clip:nth-child(1) { animation: fade1 20s infinite; }
+    .hero-clip:nth-child(2) { animation: fade2 20s infinite; }
+    .hero-clip:nth-child(3) { animation: fade3 20s infinite; }
+    .hero-clip:nth-child(4) { animation: fade4 20s infinite; }
+    .hero-clip:nth-child(5) { animation: fade5 20s infinite; }
+
+    @keyframes fade1 { 0%, 15% { opacity: 1; } 20%, 95% { opacity: 0; } 100% { opacity: 1; } }
+    @keyframes fade2 { 0%, 15% { opacity: 0; } 20%, 35% { opacity: 1; } 40%, 100% { opacity: 0; } }
+    @keyframes fade3 { 0%, 35% { opacity: 0; } 40%, 55% { opacity: 1; } 60%, 100% { opacity: 0; } }
+    @keyframes fade4 { 0%, 55% { opacity: 0; } 60%, 75% { opacity: 1; } 80%, 100% { opacity: 0; } }
+    @keyframes fade5 { 0%, 75% { opacity: 0; } 80%, 95% { opacity: 1; } 100% { opacity: 0; } }
+
+    .hero-video-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(15, 10, 5, 0.70) 0%,
+        rgba(15, 10, 5, 0.65) 50%,
+        rgba(15, 10, 5, 0.80) 100%
+      );
+      z-index: 1;
+    }
+
+    .hero-content { position: relative; z-index: 2; max-width: 860px; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(201,146,42,0.12);
+      border: 1px solid rgba(201,146,42,0.3);
+      color: var(--accent2);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+      animation: fadeDown 0.6s ease both;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--accent2);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    .hero h1 {
+      font-family: 'Oswald', 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 700;
+      line-height: 1.0;
+      letter-spacing: -0.01em;
+      background: linear-gradient(135deg, #ffffff 20%, #f0d0a0 60%, #d4914a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 2px 12px rgba(0,0,0,0.6));
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: var(--muted);
+      margin-top: 1.25rem;
+      font-weight: 400;
+      line-height: 1.7;
+      animation: fadeUp 0.7s 0.25s ease both;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 3rem;
+      animation: fadeUp 0.7s 0.4s ease both;
+    }
+
+    .hero-stat {
+      text-align: center;
+    }
+
+    .hero-stat-num {
+      font-size: 2.8rem;
+      font-weight: 800;
+      background: var(--gold-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+    }
+
+    .hero-stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 4px;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #c9922a, #e8b44a);
+      color: #0a0d14;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 14px 32px;
+      border-radius: 100px;
+      margin-top: 2.5rem;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 8px 32px rgba(201,146,42,0.35);
+      text-decoration: none;
+      animation: fadeUp 0.7s 0.55s ease both;
+    }
+
+    .hero-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(201,146,42,0.5);
+    }
+
+    .hero-cta svg { width: 18px; height: 18px; }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      animation: fadeUp 1s 1s ease both;
+      z-index: 2;
+    }
+
+    .scroll-arrow {
+      width: 20px;
+      height: 30px;
+      border: 2px solid rgba(255,255,255,0.15);
+      border-radius: 10px;
+      position: relative;
+    }
+
+    .scroll-arrow::after {
+      content: '';
+      position: absolute;
+      top: 5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 3px;
+      height: 7px;
+      background: var(--accent2);
+      border-radius: 2px;
+      animation: scrollBounce 1.5s ease-in-out infinite;
+    }
+
+    /* ===== MAIN CONTENT ===== */
+    .main { padding: 0 1.5rem 6rem; max-width: 1400px; margin: 0 auto; }
+
+    /* ===== FILTER BAR ===== */
+    .filter-section {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(26,22,18,0.88);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.5rem;
+      margin: 0 -1.5rem 2.5rem;
+    }
+
+    .filter-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      padding: 10px 16px 10px 40px;
+      border-radius: 100px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input:focus { border-color: rgba(201,146,42,0.5); }
+    .search-box input::placeholder { color: var(--muted); }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 7px 16px;
+      border-radius: 100px;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .pill:hover { border-color: rgba(201,146,42,0.4); color: var(--accent2); }
+
+    .pill.active {
+      background: rgba(201,146,42,0.12);
+      border-color: rgba(201,146,42,0.5);
+      color: var(--accent2);
+    }
+
+    /* ===== SECTION HEADER ===== */
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #fff 50%, #e8c87a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .section-count {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* ===== BRAND GRID ===== */
+    .brand-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 4rem;
+    }
+
+    .brand-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      cursor: pointer;
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s, background 0.25s;
+      position: relative;
+      overflow: hidden;
+      animation: cardIn 0.4s ease both;
+    }
+
+    .brand-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--card-hover);
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+
+    .brand-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(201,146,42,0.2);
+      border-color: rgba(201,146,42,0.25);
+    }
+
+    .brand-card:hover::before { opacity: 1; }
+
+    .brand-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+      position: relative;
+    }
+
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .brand-cat-badge {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+
+    .brand-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+      position: relative;
+    }
+
+    .brand-tagline {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.5;
+      position: relative;
+    }
+
+    .brand-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+      position: relative;
+    }
+
+    .brand-tag {
+      font-size: 0.68rem;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 100px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      color: var(--muted);
+    }
+
+    /* ===== CHART SECTION ===== */
+    .chart-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+
+    .chart-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+    }
+
+    .chart-card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      color: var(--text);
+    }
+
+    /* Bar chart */
+    .bar-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .bar-item { display: flex; flex-direction: column; gap: 5px; }
+
+    .bar-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+    }
+
+    .bar-label { color: var(--text); font-weight: 500; }
+    .bar-value { color: var(--muted); }
+
+    .bar-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 100px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 100px;
+      transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Donut / rings */
+    .rings { display: flex; flex-direction: column; gap: 14px; margin-top: 0.5rem; }
+
+    .ring-item { display: flex; align-items: center; gap: 12px; }
+
+    .ring-swatch {
+      width: 12px; height: 12px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .ring-name { font-size: 0.82rem; color: var(--text); flex: 1; }
+    .ring-pct { font-size: 0.82rem; color: var(--muted); }
+
+    .donut-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Timeline-style feature list */
+    .features { display: flex; flex-direction: column; gap: 12px; }
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px;
+      background: rgba(255,255,255,0.02);
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .feature-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+
+    .feature-text { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+    .feature-text strong { color: var(--text); display: block; margin-bottom: 2px; }
+
+    /* ===== MODAL ===== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+    .modal {
+      background: var(--surface2);
+      border: 1px solid rgba(201,146,42,0.2);
+      border-radius: 20px;
+      max-width: 620px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 2rem;
+      transform: translateY(20px) scale(0.98);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 40px 100px rgba(0,0,0,0.6), 0 0 0 1px rgba(201,146,42,0.15);
+    }
+
+    .modal-overlay.open .modal { transform: translateY(0) scale(1); }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-icon {
+      width: 60px; height: 60px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      flex-shrink: 0;
+    }
+
+    .modal-title-group { flex: 1; }
+
+    .modal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #fff 50%, #e8c87a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .modal-category {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 4px;
+    }
+
+    .modal-close {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, color 0.2s;
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover { background: rgba(255,255,255,0.1); color: var(--text); }
+
+    .modal-desc {
+      font-size: 0.95rem;
+      color: #b0adb8;
+      line-height: 1.75;
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-highlights {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-highlight {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+    }
+
+    .modal-highlight-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .modal-highlight-val {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .modal-tags-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .modal-tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .modal-tag {
+      font-size: 0.78rem;
+      padding: 5px 12px;
+      border-radius: 100px;
+      font-weight: 500;
+    }
+
+    /* ===== HERO TAGLINE ===== */
+    .hero-tagline {
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-top: 0.75rem;
+      animation: fadeUp 0.7s 0.18s ease both;
+    }
+
+    /* ===== VALUE PILLARS ===== */
+    .pillars-section {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 5rem 2rem;
+    }
+
+    .pillars-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 3rem;
+    }
+
+    .pillar {
+      text-align: center;
+    }
+
+    .pillar-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      margin: 0 auto 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      background: rgba(201,146,42,0.1);
+      border: 1px solid rgba(201,146,42,0.2);
+      box-shadow: 0 0 30px rgba(201,146,42,0.1);
+    }
+
+    .pillar-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 0.75rem;
+    }
+
+    .pillar-text {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 320px;
+      margin: 0 auto;
+    }
+
+    /* ===== ABOUT ===== */
+    .about-section {
+      padding: 5rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    @media (max-width: 768px) {
+      .about-section { grid-template-columns: 1fr; gap: 2rem; }
+    }
+
+    .about-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 1rem;
+    }
+
+    .about-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      line-height: 1.2;
+      background: linear-gradient(135deg, #fff 50%, #e8c87a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1.25rem;
+    }
+
+    .about-body {
+      font-size: 0.95rem;
+      color: #b0adb8;
+      line-height: 1.8;
+    }
+
+    .about-divider {
+      width: 48px;
+      height: 3px;
+      background: var(--gold-grad);
+      border-radius: 2px;
+      margin: 1.5rem 0;
+    }
+
+    .about-right {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .about-stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      text-align: center;
+      transition: border-color 0.2s;
+    }
+
+    .about-stat-card:hover { border-color: rgba(201,146,42,0.3); }
+
+    .about-stat-num {
+      font-size: 2rem;
+      font-weight: 800;
+      background: var(--gold-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .about-stat-lbl {
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* ===== TESTIMONIAL ===== */
+    .testimonial-section {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 5rem 2rem;
+      text-align: center;
+    }
+
+    .testimonial-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 0.75rem;
+    }
+
+    .testimonial-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700;
+      background: linear-gradient(135deg, #fff 50%, #e8c87a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 3rem;
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .testimonial-card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      transition: border-color 0.25s, transform 0.25s;
+      position: relative;
+    }
+
+    .testimonial-card:hover {
+      border-color: rgba(201,146,42,0.3);
+      transform: translateY(-3px);
+    }
+
+    .testimonial-stars {
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      color: var(--accent2);
+      margin-bottom: 1rem;
+    }
+
+    .testimonial-quote {
+      font-size: 0.9rem;
+      color: #b0adb8;
+      line-height: 1.75;
+      margin-bottom: 1.25rem;
+      font-style: italic;
+      position: relative;
+      padding-left: 1.25rem;
+    }
+
+    .testimonial-quote::before {
+      content: '\201C';
+      position: absolute;
+      left: 0;
+      top: -4px;
+      font-size: 2rem;
+      line-height: 1;
+      background: var(--gold-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      opacity: 0.7;
+    }
+
+    .testimonial-author {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .testimonial-role {
+      font-size: 0.75rem;
+      color: var(--accent2);
+      margin-top: 2px;
+      font-weight: 500;
+    }
+
+    /* ===== CONTACT ===== */
+    .contact-section {
+      padding: 5rem 2rem 6rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    @media (max-width: 768px) {
+      .contact-section { grid-template-columns: 1fr; gap: 2rem; }
+    }
+
+    .contact-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #fff 50%, #e8c87a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 2.5rem;
+    }
+
+    .contact-items { display: flex; flex-direction: column; gap: 1.25rem; }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .contact-item-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(201,146,42,0.1);
+      border: 1px solid rgba(201,146,42,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .contact-item-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .contact-item-val {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .contact-item-val:hover { color: var(--accent2); }
+
+    .map-embed {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      height: 320px;
+    }
+
+    .map-embed iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    /* ===== FOOTER ===== */
+    .site-footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 1.75rem 2rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    @keyframes scrollBounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); opacity: 1; }
+      80%       { transform: translateX(-50%) translateY(8px); opacity: 0; }
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .no-results {
+      grid-column: 1/-1;
+      text-align: center;
+      padding: 4rem 2rem;
+      color: var(--muted);
+    }
+
+    .no-results svg { opacity: 0.3; margin-bottom: 1rem; }
+
+    /* scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+
+    @media (max-width: 600px) {
+      .modal-highlights { grid-template-columns: 1fr; }
+      .chart-section { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-video">
+    <div class="hero-clip active" style="background-image:url('clip1.jpg')" id="clip0"></div>
+    <div class="hero-clip" style="background-image:url('clip2.jpg')" id="clip1"></div>
+    <div class="hero-clip" style="background-image:url('clip3.jpg')" id="clip2"></div>
+    <div class="hero-clip" style="background-image:url('clip4.jpg')" id="clip3"></div>
+    <div class="hero-clip" style="background-image:url('clip5.jpg')" id="clip4"></div>
+    <div class="hero-video-overlay"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">America's Architectural Millwork Authority</div>
+    <h1>PCI Enterprises</h1>
+    <p class="hero-tagline">Work Hard. Change. Grow.</p>
+    <p class="hero-sub">The most complete collection of architectural millwork brands —<br/>trusted by builders, dealers, and contractors across America.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num" id="countBrands">21</div>
+        <div class="hero-stat-label">Brands</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">6</div>
+        <div class="hero-stat-label">Material Types</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">19K+</div>
+        <div class="hero-stat-label">Products</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">4.7★</div>
+        <div class="hero-stat-label">Google Rating</div>
+      </div>
+    </div>
+    <a href="#brands" class="hero-cta">
+      Browse Our Portfolio
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </a>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-arrow"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- ANALYTICS -->
+<div class="main">
+  <div class="section-header" style="margin-top:3rem;">
+    <div class="section-title">Portfolio Analytics</div>
+  </div>
+  <div class="chart-section" id="chartSection"></div>
+
+  <!-- BRANDS -->
+  <div id="brands" class="section-header">
+    <div class="section-title">All Brands</div>
+    <div class="section-count" id="brandCount">21 brands</div>
+  </div>
+
+  <div class="filter-section">
+    <div class="filter-inner">
+      <div class="search-box">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" id="searchInput" placeholder="Search brands…" autocomplete="off" />
+      </div>
+      <div class="filter-pills" id="filterPills"></div>
+    </div>
+  </div>
+
+  <div class="brand-grid" id="brandGrid"></div>
+</div>
+
+<!-- VALUE PILLARS -->
+<section class="pillars-section">
+  <div class="pillars-inner">
+    <div class="pillar">
+      <div class="pillar-icon">🏆</div>
+      <div class="pillar-title">Industry Leader</div>
+      <p class="pillar-text">We provide dealers with high-margin, quick-lead-time products; builders with value-add solutions; manufacturers with easy distribution; and homeowners with beautiful finishes — each brand at the top of its market niche.</p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-icon">⚡</div>
+      <div class="pillar-title">Technology Driven</div>
+      <p class="pillar-text">Using proprietary technology, we have changed the way millwork products are manufactured, marketed, and distributed — from development to the manufacturing floor, to quotation, to final delivery. That's what separates our brands from the pack.</p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-icon">📈</div>
+      <div class="pillar-title">Amazing ROI</div>
+      <p class="pillar-text">Each of our products is specifically designed to add exponential value to your projects. Whether it's Endurathane moulding, lifetime vinyl shutters, or Timber Craft gable brackets — adding any of our brands instantly increases your project's value.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section>
+  <div class="about-section">
+    <div class="about-left">
+      <div class="about-label">Who We Are</div>
+      <div class="about-title">Revolutionizing the Construction Industry</div>
+      <div class="about-divider"></div>
+      <p class="about-body">PCI Enterprises is revolutionizing the way business is done in the construction industry. Specializing in applying tomorrow's technology to the architectural millwork industry, we are putting manufacturing, distribution, and design forward to best serve our customers.</p>
+      <p class="about-body" style="margin-top:1rem;">Each of our brands is known by a long-standing reputation of quality, selection, and true customer service — helping add value to each of our products and every project we touch.</p>
+    </div>
+    <div class="about-right">
+      <div class="about-stat-card">
+        <div class="about-stat-num">21</div>
+        <div class="about-stat-lbl">Brands</div>
+      </div>
+      <div class="about-stat-card">
+        <div class="about-stat-num">19K+</div>
+        <div class="about-stat-lbl">Products</div>
+      </div>
+      <div class="about-stat-card">
+        <div class="about-stat-num">6</div>
+        <div class="about-stat-lbl">Materials</div>
+      </div>
+      <div class="about-stat-card">
+        <div class="about-stat-num">4.7★</div>
+        <div class="about-stat-lbl">Google Rating</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial-section">
+  <div class="testimonial-eyebrow">What Customers Say</div>
+  <div class="testimonial-heading">Trusted by Homeowners &amp; Builders</div>
+  <div class="testimonial-grid">
+
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <blockquote class="testimonial-quote">
+        I never take the time to write reviews, but I have to say this was the best experience I have had in a long time with a company. I did not have to go through 20 prompts to talk with someone when I found the product I wanted. They were courteous, cared about the items, made product suggestions, and offered great solutions to my project. The product was of perfect quality when it arrived. I even mentioned it to a few friends that this was the best company I had dealt with in a long time.
+      </blockquote>
+      <div class="testimonial-author">Dennis F.</div>
+      <div class="testimonial-role">Best Experience</div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <blockquote class="testimonial-quote">
+        Your columns came in great condition. We had them installed and since have got nothing but great reviews, as a matter of fact, your company should be getting orders from many of my neighbors.
+      </blockquote>
+      <div class="testimonial-author">Chappy &amp; Helena H.</div>
+      <div class="testimonial-role">Great product, great service, at a great price</div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <blockquote class="testimonial-quote">
+        The rep that assisted me was excellent and my order arrived on time and was exactly what I wanted and expected. Nothing could have been done better!
+      </blockquote>
+      <div class="testimonial-author">Wayne S.</div>
+      <div class="testimonial-role">Top Tier Assistance</div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <blockquote class="testimonial-quote">
+        The customer service and follow-up from this company is remarkable. Everything on my order worked out perfectly and the managers and company owners are fortunate to have a staff that provides this level of service.
+      </blockquote>
+      <div class="testimonial-author">Joseph N.</div>
+      <div class="testimonial-role">Remarkable Customer Service</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-section">
+    <div>
+      <div class="about-label">Get In Touch</div>
+      <div class="contact-title">Contact Us</div>
+      <p class="contact-sub">Have questions about our brands or products? Reach out — our team is ready to help you find the perfect solution for your project.</p>
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="contact-item-icon">📍</div>
+          <div>
+            <div class="contact-item-label">Address</div>
+            <div class="contact-item-val">6765 Horizon Road, Heath, TX 75032</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📞</div>
+          <div>
+            <div class="contact-item-label">Phone</div>
+            <a href="tel:8669261098" class="contact-item-val">866-926-1098</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">✉️</div>
+          <div>
+            <div class="contact-item-label">Email</div>
+            <a href="mailto:inquiry@pcienterprises.com" class="contact-item-val">inquiry@pcienterprises.com</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="map-embed">
+      <iframe
+        src="https://maps.google.com/maps?q=PCI+Enterprises+Inc,+6765+Horizon+Rd,+Heath,+TX+75032&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="PCI Enterprises Location"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  © PCI Enterprises · 6765 Horizon Road, Heath, TX 75032
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <div class="modal-icon" id="modalIcon"></div>
+      <div class="modal-title-group">
+        <div class="modal-title" id="modalTitle"></div>
+        <div class="modal-category" id="modalCategory"></div>
+      </div>
+      <button class="modal-close" id="modalClose">✕</button>
+    </div>
+    <p class="modal-desc" id="modalDesc"></p>
+    <div class="modal-highlights" id="modalHighlights"></div>
+    <div class="modal-tags-title">Keywords</div>
+    <div class="modal-tag-list" id="modalTags"></div>
+  </div>
+</div>
+
+<script>
+// ===== DATA =====
+const CATS = {
+  fiberglass: { label: 'Fiberglass / FRP', color: '#4f9cf9', bg: 'rgba(79,156,249,0.12)', icon: '🏛️' },
+  wood:       { label: 'Natural Wood',     color: '#a67c4e', bg: 'rgba(166,124,78,0.12)',  icon: '🪵' },
+  pvc:        { label: 'PVC / Vinyl',      color: '#6bcb77', bg: 'rgba(107,203,119,0.12)', icon: '🏠' },
+  composite:  { label: 'Composite',        color: '#c490e4', bg: 'rgba(196,144,228,0.12)', icon: '⚙️' },
+  metal:      { label: 'Metal / Iron',     color: '#e86c60', bg: 'rgba(232,108,96,0.12)',  icon: '🔩' },
+  polyurethane: { label: 'Polyurethane',   color: '#f5c542', bg: 'rgba(245,197,66,0.12)', icon: '✨' },
+};
+
+const BRANDS = [
+  {
+    id: 'endura-stone',
+    name: 'Endura-Stone',
+    cat: 'fiberglass',
+    tagline: 'Premium FRP columns, balustrades & millwork',
+    desc: 'The top choice for builders and architects on high-end projects. Endura-Stone crafts premium Fiberglass Reinforced Polymer (FRP) columns, balustrades, and architectural millwork that deliver the look of real stone without the weight or cost.',
+    highlights: { Market: 'High-End Residential & Commercial', Material: 'FRP (Fiberglass Reinforced Polymer)', Specialty: 'Columns & Balustrades', Audience: 'Architects & Builders' },
+    tags: ['FRP', 'Columns', 'Balustrades', 'Millwork', 'Premium', 'Architects'],
+  },
+  {
+    id: 'timber-craft',
+    name: 'Timber Craft',
+    cat: 'wood',
+    tagline: 'Natural wood millwork, hand assembled in NE Texas',
+    desc: 'Timber Craft produces natural wood millwork — corbels, brackets, and gable vents — each hand assembled in Northeast Texas. The brand blends traditional craftsmanship with regional pride to create truly authentic architectural accents.',
+    highlights: { Material: 'Natural Wood', Location: 'NE Texas', Products: 'Corbels, Brackets, Gable Vents', Method: 'Hand Assembled' },
+    tags: ['Wood', 'Corbels', 'Brackets', 'Gable Vents', 'Handcrafted', 'Texas'],
+  },
+  {
+    id: 'signature-series',
+    name: 'Signature Series Carvings & Turnings',
+    cat: 'wood',
+    tagline: 'Hand-carved decorative wood columns — 10 designs, any species',
+    desc: 'Truly custom hand-carved decorative wood columns and carvings. With 10 signature designs and availability in any wood species, no two pieces are exactly alike. The ultimate expression of artisan woodworking for architectural statement pieces.',
+    highlights: { Designs: '10 Signature Designs', Species: 'Any Wood Species', Method: 'Hand-Carved', Style: 'Truly Custom' },
+    tags: ['Hand-Carved', 'Custom', 'Columns', 'Carvings', 'Artisan', 'Wood Species'],
+  },
+  {
+    id: 'arch-pvc',
+    name: 'Architectural Grade PVC',
+    cat: 'pvc',
+    tagline: 'Low-maintenance alternative to wood millwork',
+    desc: 'An architectural-grade PVC product line offering corbels, columns, shutters, and moulding. A low-maintenance alternative to wood that resists rot, moisture, and pests, without sacrificing the classic architectural aesthetic.',
+    highlights: { Material: 'PVC', Products: 'Corbels, Columns, Shutters, Moulding', Benefit: 'Low Maintenance', vs: 'Wood Alternative' },
+    tags: ['PVC', 'Low Maintenance', 'Columns', 'Shutters', 'Moulding', 'Corbels'],
+  },
+  {
+    id: 'lifetime-vinyl',
+    name: 'Lifetime Vinyl',
+    cat: 'pvc',
+    tagline: 'Vinyl shutters with wood grain look — lifetime warranty',
+    desc: 'Vinyl shutters engineered with a realistic wood grain texture for lasting curb appeal. Durable and weather resistant, backed by an industry-leading lifetime warranty. Style meets permanence.',
+    highlights: { Material: 'Vinyl', Product: 'Shutters', Warranty: 'Lifetime', Feature: 'Wood Grain Texture' },
+    tags: ['Vinyl', 'Shutters', 'Lifetime Warranty', 'Weather Resistant', 'Wood Grain'],
+  },
+  {
+    id: 'endura-craft',
+    name: 'Endura-Craft',
+    cat: 'composite',
+    tagline: 'Composite millwork — column wraps, railing, wood look + modern durability',
+    desc: 'Endura-Craft bridges the timeless appeal of wood with the resilience of modern composite materials. Specializing in column wraps and railing, it delivers the warmth of wood with resistance to rot, warp, and weathering.',
+    highlights: { Material: 'Composite', Products: 'Column Wraps, Railing', Benefit: 'Wood Look + Durability', Style: 'Classic & Modern' },
+    tags: ['Composite', 'Column Wraps', 'Railing', 'Wood Look', 'Durable'],
+  },
+  {
+    id: 'endura-lite',
+    name: 'Endura-Lite',
+    cat: 'fiberglass',
+    tagline: 'Lightweight fiberglass square columns — economical, easy install',
+    desc: 'Purpose-built for projects that require speed and value without sacrificing aesthetics. Endura-Lite fiberglass square columns are lightweight, making installation fast and simple while keeping costs down.',
+    highlights: { Material: 'Fiberglass', Shape: 'Square Columns', Price: 'Economical', Feature: 'Easy Installation' },
+    tags: ['Fiberglass', 'Square Columns', 'Lightweight', 'Economical', 'Easy Install'],
+  },
+  {
+    id: 'endura-classic',
+    name: 'Endura-Classic',
+    cat: 'fiberglass',
+    tagline: 'Custom fiberglass columns — any size or shape, load bearing or decorative',
+    desc: 'The most flexible column solution in the Endura family. Endura-Classic fiberglass columns are fully custom — any size, any shape — and capable of serving as structural load-bearing elements or purely decorative accents.',
+    highlights: { Material: 'Fiberglass', Customization: 'Any Size or Shape', Use: 'Load Bearing or Decorative', Flexibility: 'Fully Custom' },
+    tags: ['Fiberglass', 'Custom Columns', 'Load Bearing', 'Decorative', 'Any Size'],
+  },
+  {
+    id: 'endura-lum',
+    name: 'Endura-Lum',
+    cat: 'metal',
+    tagline: 'Aluminum columns — corrosion resistant, quick install, lasting finishes',
+    desc: 'Endura-Lum aluminum columns bring premium metal construction to architectural applications. Engineered for corrosion resistance and quick installation, with finishes that maintain their appearance for decades even in harsh environments.',
+    highlights: { Material: 'Aluminum', Benefit: 'Corrosion Resistant', Install: 'Quick Installation', Finish: 'Long Lasting' },
+    tags: ['Aluminum', 'Columns', 'Corrosion Resistant', 'Metal', 'Quick Install'],
+  },
+  {
+    id: 'endura-wood',
+    name: 'Endura Wood',
+    cat: 'composite',
+    tagline: 'Composite shutters — wood look without rot, moisture, or termites, 10-yr warranty',
+    desc: 'Composite shutters that look exactly like real wood but completely resist rot, moisture intrusion, and termite damage. Endura Wood delivers the timeless aesthetic of natural shutters with a 10-year product warranty.',
+    highlights: { Material: 'Composite', Product: 'Shutters', Warranty: '10 Years', vs: 'No Rot / Termites' },
+    tags: ['Composite', 'Shutters', '10-Year Warranty', 'Rot Resistant', 'Wood Look'],
+  },
+  {
+    id: 'true-fit',
+    name: 'True-Fit Composite',
+    cat: 'composite',
+    tagline: 'On-demand ABS millwork — appliques, onlays, rosettes to 1/8 inch precision',
+    desc: 'On-demand precision manufacturing in ABS composite. Appliques, onlays, and rosettes crafted to 1/8 inch accuracy. True-Fit is designed for architects and designers who need exact specification matching with no compromise on detail.',
+    highlights: { Material: 'ABS Composite', Products: 'Appliques, Onlays, Rosettes', Precision: '1/8 Inch Tolerance', Model: 'On-Demand' },
+    tags: ['ABS', 'Precision', 'Appliques', 'Onlays', 'Rosettes', 'On-Demand'],
+  },
+  {
+    id: 'thermocast',
+    name: 'Thermocast PVC',
+    cat: 'pvc',
+    tagline: 'PVC ceiling medallions, 3D wall panels, backsplashes — waterproof & economical',
+    desc: 'Thermocast makes decorative PVC architectural elements accessible and practical. From ceiling medallions to 3D wall panels and backsplashes, everything is fully waterproof and priced for any budget.',
+    highlights: { Material: 'PVC', Products: 'Medallions, Wall Panels, Backsplashes', Feature: 'Waterproof', Price: 'Economical' },
+    tags: ['PVC', 'Ceiling Medallions', 'Wall Panels', 'Backsplash', 'Waterproof', '3D'],
+  },
+  {
+    id: 'metal-millwork',
+    name: 'Metal Architectural Millwork',
+    cat: 'metal',
+    tagline: 'Premium steel and iron corbels, brackets, embellishments — wide styles & finishes',
+    desc: 'For those who want the weight and permanence of real metal. This line features premium steel and wrought iron corbels, brackets, and decorative embellishments available in a wide variety of styles and finishes — from industrial to ornate.',
+    highlights: { Material: 'Steel & Iron', Products: 'Corbels, Brackets, Embellishments', Styles: 'Wide Variety', Finishes: 'Multiple Options' },
+    tags: ['Steel', 'Iron', 'Corbels', 'Brackets', 'Metal', 'Decorative'],
+  },
+  {
+    id: 'fiberthane',
+    name: 'Fiberthane',
+    cat: 'fiberglass',
+    tagline: 'Pultruded fiberglass balustrade system — 100+ baluster designs, patent pending',
+    desc: 'A complete pultruded fiberglass balustrade system offering 100+ baluster designs and featuring patent-pending Quick Install brackets that dramatically cut installation time. Fiberthane combines design variety with engineering efficiency.',
+    highlights: { Material: 'Pultruded Fiberglass', Product: 'Balustrade System', Designs: '100+ Balusters', Feature: 'Quick Install Brackets' },
+    tags: ['Fiberglass', 'Balustrade', 'Balusters', 'Patent Pending', 'Quick Install', '100+ Designs'],
+  },
+  {
+    id: 'ironcraft',
+    name: 'IronCraft',
+    cat: 'wood',
+    tagline: 'Wood millwork with rustic iron inlay — 14 designs, warmth meets iron detail',
+    desc: 'IronCraft fuses natural wood millwork with rustic iron inlay patterns across 14 curated designs. The result is a product that combines the warmth of traditional woodworking with the edginess of iron metalwork — a truly distinctive look.',
+    highlights: { Material: 'Wood + Iron Inlay', Designs: '14 Designs', Style: 'Rustic', Combo: 'Wood Warmth + Iron Detail' },
+    tags: ['Wood', 'Iron Inlay', 'Rustic', '14 Designs', 'Millwork', 'Decorative'],
+  },
+  {
+    id: 'ironcrest',
+    name: 'IronCrest',
+    cat: 'wood',
+    tagline: 'Cedar/fir braces with wrought iron brackets — 18 bracket styles, custom capable',
+    desc: 'IronCrest pairs cedar and fir wood braces with decorative wrought iron brackets in 18 styles, with custom capability for truly one-of-a-kind applications. Rustic yet refined — perfect for craftsman and farmhouse architectural styles.',
+    highlights: { Material: 'Cedar/Fir + Iron', Bracket_Styles: '18 Iron Bracket Styles', Capability: 'Custom', Style: 'Rustic Refined' },
+    tags: ['Cedar', 'Fir', 'Wrought Iron', 'Brackets', '18 Styles', 'Custom'],
+  },
+  {
+    id: 'colonial-series',
+    name: 'Colonial Series Turnings',
+    cat: 'wood',
+    tagline: 'Stock wood columns 6–24" diameter, 6–16 ft height — quick economical historic look',
+    desc: 'An in-stock wood column line designed for quick availability and broad sizing flexibility. Diameters from 6 to 24 inches and heights from 6 to 16 feet make Colonial Series the go-to for classic historic architecture at an economical price.',
+    highlights: { Material: 'Wood', Diameter: '6–24 Inches', Height: '6–16 Feet', Availability: 'In Stock / Quick Ship' },
+    tags: ['Wood', 'Stock Columns', 'Colonial', 'Historic', 'Economical', 'Quick Ship'],
+  },
+  {
+    id: 'premier-wood',
+    name: 'Premier Wood Turnings',
+    cat: 'wood',
+    tagline: 'Finest stain and paint grade wood columns — most respected in industry',
+    desc: 'The gold standard in wood columns. Premier Wood Turnings are recognized as the most well-respected wood column line in the industry. Available in any wood species in both stain and paint grades for maximum design flexibility.',
+    highlights: { Material: 'Any Wood Species', Grade: 'Stain & Paint Grade', Reputation: 'Most Respected in Industry', Flexibility: 'Any Species' },
+    tags: ['Premium', 'Wood Columns', 'Stain Grade', 'Paint Grade', 'Any Species', 'Industry Leader'],
+  },
+  {
+    id: 'americraft',
+    name: 'Americraft',
+    cat: 'wood',
+    tagline: 'Hand crafted real wood shutters — cedar, redwood, pine, mahogany, made to spec',
+    desc: 'Handcrafted real wood shutters in cedar, redwood, pine, and mahogany — made to your exact specifications. Americraft represents the pinnacle of shutter craftsmanship, blending premium materials with artisan-level attention to detail.',
+    highlights: { Material: 'Cedar, Redwood, Pine, Mahogany', Product: 'Shutters', Method: 'Hand Crafted', Spec: 'Made to Exact Spec' },
+    tags: ['Cedar', 'Redwood', 'Mahogany', 'Shutters', 'Handcrafted', 'Custom'],
+  },
+  {
+    id: 'builders-choice',
+    name: "Builders Choice",
+    cat: 'pvc',
+    tagline: 'Budget vinyl exterior shutters — bang for buck curb appeal, all popular sizes & styles',
+    desc: "Builders Choice delivers maximum curb appeal at the most accessible price point. Vinyl exterior shutters available in all popular sizes, styles, and colors — the go-to choice for production builders focused on value.",
+    highlights: { Material: 'Vinyl', Product: 'Exterior Shutters', Price: 'Budget / Value', Range: 'All Popular Sizes, Styles, Colors' },
+    tags: ['Vinyl', 'Shutters', 'Budget', 'Value', 'Exterior', 'Curb Appeal'],
+  },
+  {
+    id: 'endurathane',
+    name: 'Endurathane',
+    cat: 'polyurethane',
+    tagline: "Largest polyurethane millwork line — 4,000 standard + 15,000 made-to-order, 1,000 new/yr",
+    desc: "The largest polyurethane millwork line on the market. With 4,000 standard items and 15,000 made-to-order options — and 1,000 new products added every year — Endurathane offers an unmatched breadth of decorative millwork for any project at any scale.",
+    highlights: { Material: 'Polyurethane', Standard_Items: '4,000 Standard', MTO_Items: '15,000 Made-to-Order', Growth: '1,000 New Products/Year' },
+    tags: ['Polyurethane', 'Millwork', 'Made-to-Order', 'Largest Line', '19K+ Items', 'Decorative'],
+  },
+];
+
+// ===== CATEGORY HELPERS =====
+function getCat(id) { return CATS[id] || CATS.fiberglass; }
+
+// ===== RENDER BRAND GRID =====
+let activeFilter = 'all';
+let searchQuery = '';
+
+function getFilteredBrands() {
+  return BRANDS.filter(b => {
+    const matchCat = activeFilter === 'all' || b.cat === activeFilter;
+    const q = searchQuery.toLowerCase();
+    const matchSearch = !q || b.name.toLowerCase().includes(q) || b.tagline.toLowerCase().includes(q) || b.tags.some(t => t.toLowerCase().includes(q));
+    return matchCat && matchSearch;
+  });
+}
+
+function renderGrid() {
+  const grid = document.getElementById('brandGrid');
+  const filtered = getFilteredBrands();
+  document.getElementById('brandCount').textContent = `${filtered.length} brand${filtered.length !== 1 ? 's' : ''}`;
+
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="no-results">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <p>No brands match your search.</p>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map((b, i) => {
+    const cat = getCat(b.cat);
+    return `<div class="brand-card" data-id="${b.id}" style="animation-delay:${i * 40}ms" onclick="openModal('${b.id}')">
+      <div class="brand-card-top">
+        <div class="brand-icon" style="background:${cat.bg}">${cat.icon}</div>
+        <span class="brand-cat-badge" style="background:${cat.bg};color:${cat.color}">${cat.label}</span>
+      </div>
+      <div class="brand-name">${b.name}</div>
+      <div class="brand-tagline">${b.tagline}</div>
+      <div class="brand-tags">${b.tags.slice(0,4).map(t => `<span class="brand-tag">${t}</span>`).join('')}</div>
+    </div>`;
+  }).join('');
+}
+
+// ===== FILTER PILLS =====
+function renderPills() {
+  const container = document.getElementById('filterPills');
+  const cats = [{ id: 'all', label: 'All' }, ...Object.entries(CATS).map(([id, c]) => ({ id, label: c.label }))];
+  container.innerHTML = cats.map(c => `<button class="pill ${c.id === activeFilter ? 'active' : ''}" onclick="setFilter('${c.id}')">${c.label}</button>`).join('');
+}
+
+function setFilter(cat) {
+  activeFilter = cat;
+  renderPills();
+  renderGrid();
+}
+
+document.getElementById('searchInput').addEventListener('input', e => {
+  searchQuery = e.target.value;
+  renderGrid();
+});
+
+// ===== MODAL =====
+function openModal(id) {
+  const b = BRANDS.find(x => x.id === id);
+  if (!b) return;
+  const cat = getCat(b.cat);
+  document.getElementById('modalIcon').style.background = cat.bg;
+  document.getElementById('modalIcon').textContent = cat.icon;
+  document.getElementById('modalIcon').style.fontSize = '1.8rem';
+  document.getElementById('modalTitle').textContent = b.name;
+  document.getElementById('modalCategory').textContent = cat.label;
+  document.getElementById('modalDesc').textContent = b.desc;
+  document.getElementById('modalHighlights').innerHTML = Object.entries(b.highlights).map(([k, v]) =>
+    `<div class="modal-highlight">
+      <div class="modal-highlight-label">${k.replace(/_/g,' ')}</div>
+      <div class="modal-highlight-val">${v}</div>
+    </div>`
+  ).join('');
+  document.getElementById('modalTags').innerHTML = b.tags.map(t =>
+    `<span class="modal-tag" style="background:${cat.bg};color:${cat.color};border:1px solid ${cat.color}33">${t}</span>`
+  ).join('');
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('modalClose').onclick = closeModal;
+document.getElementById('modalOverlay').onclick = e => { if (e.target === e.currentTarget) closeModal(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// ===== CHARTS =====
+function renderCharts() {
+  const section = document.getElementById('chartSection');
+
+  // Category distribution
+  const catCounts = {};
+  BRANDS.forEach(b => { catCounts[b.cat] = (catCounts[b.cat] || 0) + 1; });
+  const catEntries = Object.entries(catCounts).sort((a,b) => b[1]-a[1]);
+  const max = catEntries[0][1];
+
+  const barHTML = catEntries.map(([id, count]) => {
+    const cat = getCat(id);
+    const pct = Math.round((count / BRANDS.length) * 100);
+    return `<div class="bar-item">
+      <div class="bar-label-row">
+        <span class="bar-label">${cat.icon} ${cat.label}</span>
+        <span class="bar-value">${count} brand${count>1?'s':''} · ${pct}%</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:0%;background:${cat.color}" data-target="${(count/max)*100}"></div>
+      </div>
+    </div>`;
+  }).join('');
+
+  // Key brand features
+  const features = [
+    { color: '#f5c542', name: 'Endurathane', fact: 'Largest polyurethane millwork line — 19,000+ products and growing 1,000/year.' },
+    { color: '#4f9cf9', name: 'Fiberthane', fact: 'Patent-pending Quick Install brackets on 100+ baluster design fiberglass balustrade system.' },
+    { color: '#a67c4e', name: 'Premier Wood Turnings', fact: 'Most well-respected wood column line in the industry. Any species available.' },
+    { color: '#6bcb77', name: 'Lifetime Vinyl', fact: 'Lifetime warranty on vinyl shutters with realistic wood grain texture.' },
+    { color: '#c490e4', name: 'True-Fit Composite', fact: 'On-demand ABS millwork precision manufactured to 1/8 inch tolerance.' },
+  ];
+
+  const featureHTML = features.map(f => `
+    <div class="feature-item">
+      <div class="feature-dot" style="background:${f.color}"></div>
+      <div class="feature-text"><strong>${f.name}</strong>${f.fact}</div>
+    </div>`).join('');
+
+  // Rings / material summary
+  const ringData = [
+    { label: 'Natural Wood', count: 7, color: '#a67c4e' },
+    { label: 'Fiberglass / FRP', count: 5, color: '#4f9cf9' },
+    { label: 'PVC / Vinyl', count: 4, color: '#6bcb77' },
+    { label: 'Composite', count: 3, color: '#c490e4' },
+    { label: 'Metal / Iron', count: 2, color: '#e86c60' },
+    { label: 'Polyurethane', count: 1, color: '#f5c542' },
+  ];
+  const total = ringData.reduce((s,r) => s+r.count, 0);
+  const ringsHTML = ringData.map(r => `
+    <div class="ring-item">
+      <div class="ring-swatch" style="background:${r.color}"></div>
+      <div class="ring-name">${r.label}</div>
+      <div class="ring-pct">${r.count} · ${Math.round(r.count/total*100)}%</div>
+    </div>`).join('');
+
+  // Build SVG donut
+  const donutSize = 160, cx = 80, cy = 80, radius = 60, stroke = 18;
+  const circ = 2 * Math.PI * radius;
+  let offset = 0;
+  const slices = ringData.map(r => {
+    const frac = r.count / total;
+    const dash = frac * circ;
+    const gap = circ - dash;
+    const slice = `<circle cx="${cx}" cy="${cy}" r="${radius}" fill="none" stroke="${r.color}" stroke-width="${stroke}" stroke-dasharray="${dash.toFixed(2)} ${gap.toFixed(2)}" stroke-dashoffset="${-offset.toFixed(2)}" transform="rotate(-90 ${cx} ${cy})" opacity="0.85"/>`;
+    offset += frac * circ;
+    return slice;
+  }).join('');
+
+  const donutSVG = `<svg width="${donutSize}" height="${donutSize}" viewBox="0 0 ${donutSize} ${donutSize}">
+    <circle cx="${cx}" cy="${cy}" r="${radius}" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="${stroke}"/>
+    ${slices}
+    <text x="${cx}" y="${cy}" text-anchor="middle" dominant-baseline="middle" fill="white" font-family="Inter,sans-serif" font-weight="800" font-size="22">${total}</text>
+    <text x="${cx}" y="${cy+20}" text-anchor="middle" dominant-baseline="middle" fill="#8a8d99" font-family="Inter,sans-serif" font-size="9" letter-spacing="1">BRANDS</text>
+  </svg>`;
+
+  section.innerHTML = `
+    <div class="chart-card">
+      <h3>Brands by Material Category</h3>
+      <div class="bar-list">${barHTML}</div>
+    </div>
+    <div class="chart-card">
+      <h3>Material Mix</h3>
+      <div class="donut-wrap">${donutSVG}</div>
+      <div class="rings">${ringsHTML}</div>
+    </div>
+    <div class="chart-card">
+      <h3>Brand Spotlight — Notable Features</h3>
+      <div class="features">${featureHTML}</div>
+    </div>
+  `;
+
+  // Animate bars after paint
+  requestAnimationFrame(() => {
+    document.querySelectorAll('.bar-fill').forEach(el => {
+      const target = el.dataset.target;
+      setTimeout(() => { el.style.width = target + '%'; }, 200);
+    });
+  });
+}
+
+// ===== INIT =====
+document.addEventListener('DOMContentLoaded', () => {
+  renderCharts();
+  renderPills();
+  renderGrid();
+});
+</script>
+</body>
+</html>
