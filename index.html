@@ -353,7 +353,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 1.5rem;
+      padding: 0;
       cursor: pointer;
       transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s, background 0.25s;
       position: relative;
@@ -378,24 +378,40 @@
 
     .brand-card:hover::before { opacity: 1; }
 
-    .brand-card-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 0.75rem;
-      position: relative;
-    }
-
-    .brand-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
+    .brand-logo-banner {
+      width: 100%;
+      height: 110px;
+      background: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.4rem;
-      flex-shrink: 0;
+      padding: 16px 24px;
+      border-radius: var(--radius) var(--radius) 0 0;
+      overflow: hidden;
+    }
+
+    .brand-logo-banner img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .brand-logo-banner-emoji {
+      font-size: 2.8rem;
+    }
+
+    .brand-card-body {
+      padding: 1.1rem 1.4rem 1.4rem;
+      position: relative;
+    }
+
+    .brand-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
+      position: relative;
     }
 
     .brand-cat-badge {
@@ -576,13 +592,22 @@
     }
 
     .modal-icon {
-      width: 60px; height: 60px;
-      border-radius: 14px;
+      width: 90px; height: 60px;
+      border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 1.8rem;
       flex-shrink: 0;
+      overflow: hidden;
+      background: #fff !important;
+      padding: 8px 12px;
+    }
+
+    .modal-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
     }
 
     .modal-title-group { flex: 1; }
@@ -1314,6 +1339,7 @@ const BRANDS = [
     id: 'endura-stone',
     name: 'Endura-Stone',
     cat: 'fiberglass',
+    logo: 'https://www.pcienterprises.com/wp-content/uploads/2018/02/brand-endura-stone.png',
     tagline: 'Premium FRP columns, balustrades & millwork',
     desc: 'The top choice for builders and architects on high-end projects. Endura-Stone crafts premium Fiberglass Reinforced Polymer (FRP) columns, balustrades, and architectural millwork that deliver the look of real stone without the weight or cost.',
     highlights: { Market: 'High-End Residential & Commercial', Material: 'FRP (Fiberglass Reinforced Polymer)', Specialty: 'Columns & Balustrades', Audience: 'Architects & Builders' },
@@ -1323,6 +1349,7 @@ const BRANDS = [
     id: 'timber-craft',
     name: 'Timber Craft',
     cat: 'wood',
+    logo: 'https://www.pcienterprises.com/wp-content/uploads/2018/02/brand-timber-craft-wood-millwork-1.png',
     tagline: 'Natural wood millwork, hand assembled in NE Texas',
     desc: 'Timber Craft produces natural wood millwork — corbels, brackets, and gable vents — each hand assembled in Northeast Texas. The brand blends traditional craftsmanship with regional pride to create truly authentic architectural accents.',
     highlights: { Material: 'Natural Wood', Location: 'NE Texas', Products: 'Corbels, Brackets, Gable Vents', Method: 'Hand Assembled' },
@@ -1332,6 +1359,7 @@ const BRANDS = [
     id: 'signature-series',
     name: 'Signature Series Carvings & Turnings',
     cat: 'wood',
+    logo: 'https://www.pcienterprises.com/wp-content/uploads/2018/02/brand-signature-series.png',
     tagline: 'Hand-carved decorative wood columns — 10 designs, any species',
     desc: 'Truly custom hand-carved decorative wood columns and carvings. With 10 signature designs and availability in any wood species, no two pieces are exactly alike. The ultimate expression of artisan woodworking for architectural statement pieces.',
     highlights: { Designs: '10 Signature Designs', Species: 'Any Wood Species', Method: 'Hand-Carved', Style: 'Truly Custom' },
@@ -1341,6 +1369,7 @@ const BRANDS = [
     id: 'arch-pvc',
     name: 'Architectural Grade PVC',
     cat: 'pvc',
+    logo: 'https://www.pcienterprises.com/wp-content/uploads/2018/02/brand-architectural-pvc.png',
     tagline: 'Low-maintenance alternative to wood millwork',
     desc: 'An architectural-grade PVC product line offering corbels, columns, shutters, and moulding. A low-maintenance alternative to wood that resists rot, moisture, and pests, without sacrificing the classic architectural aesthetic.',
     highlights: { Material: 'PVC', Products: 'Corbels, Columns, Shutters, Moulding', Benefit: 'Low Maintenance', vs: 'Wood Alternative' },
@@ -1350,6 +1379,7 @@ const BRANDS = [
     id: 'lifetime-vinyl',
     name: 'Lifetime Vinyl',
     cat: 'pvc',
+    logo: 'https://www.pcienterprises.com/wp-content/uploads/2018/02/brand-lifetime.png',
     tagline: 'Vinyl shutters with wood grain look — lifetime warranty',
     desc: 'Vinyl shutters engineered with a realistic wood grain texture for lasting curb appeal. Durable and weather resistant, backed by an industry-leading lifetime warranty. Style meets permanence.',
     highlights: { Material: 'Vinyl', Product: 'Shutters', Warranty: 'Lifetime', Feature: 'Wood Grain Texture' },
@@ -1359,6 +1389,7 @@ const BRANDS = [
     id: 'endura-craft',
     name: 'Endura-Craft',
     cat: 'composite',
+    logo: 'https://www.pcienterprises.com/wp-content/uploads/2018/02/brand-endura-craft.png',
     tagline: 'Composite millwork — column wraps, railing, wood look + modern durability',
     desc: 'Endura-Craft bridges the timeless appeal of wood with the resilience of modern composite materials. Specializing in column wraps and railing, it delivers the warmth of wood with resistance to rot, warp, and weathering.',
     highlights: { Material: 'Composite', Products: 'Column Wraps, Railing', Benefit: 'Wood Look + Durability', Style: 'Classic & Modern' },
@@ -1368,6 +1399,7 @@ const BRANDS = [
     id: 'endura-lite',
     name: 'Endura-Lite',
     cat: 'fiberglass',
+    logo: 'https://www.pcienterprises.com/wp-content/uploads/2018/02/brand-endura-lite.png',
     tagline: 'Lightweight fiberglass square columns — economical, easy install',
     desc: 'Purpose-built for projects that require speed and value without sacrificing aesthetics. Endura-Lite fiberglass square columns are lightweight, making installation fast and simple while keeping costs down.',
     highlights: { Material: 'Fiberglass', Shape: 'Square Columns', Price: 'Economical', Feature: 'Easy Installation' },
@@ -1377,6 +1409,7 @@ const BRANDS = [
     id: 'endura-classic',
     name: 'Endura-Classic',
     cat: 'fiberglass',
+    logo: 'https://www.pcienterprises.com/wp-content/uploads/2018/02/brand-endura-classic.png',
     tagline: 'Custom fiberglass columns — any size or shape, load bearing or decorative',
     desc: 'The most flexible column solution in the Endura family. Endura-Classic fiberglass columns are fully custom — any size, any shape — and capable of serving as structural load-bearing elements or purely decorative accents.',
     highlights: { Material: 'Fiberglass', Customization: 'Any Size or Shape', Use: 'Load Bearing or Decorative', Flexibility: 'Fully Custom' },
@@ -1386,6 +1419,7 @@ const BRANDS = [
     id: 'endura-lum',
     name: 'Endura-Lum',
     cat: 'metal',
+    logo: 'https://www.pcienterprises.com/wp-content/uploads/2018/02/brand-endura-lum.png',
     tagline: 'Aluminum columns — corrosion resistant, quick install, lasting finishes',
     desc: 'Endura-Lum aluminum columns bring premium metal construction to architectural applications. Engineered for corrosion resistance and quick installation, with finishes that maintain their appearance for decades even in harsh environments.',
     highlights: { Material: 'Aluminum', Benefit: 'Corrosion Resistant', Install: 'Quick Installation', Finish: 'Long Lasting' },
@@ -1395,6 +1429,7 @@ const BRANDS = [
     id: 'endura-wood',
     name: 'Endura Wood',
     cat: 'composite',
+    logo: 'https://www.pcienterprises.com/wp-content/uploads/2018/02/brand-endura-wood.png',
     tagline: 'Composite shutters — wood look without rot, moisture, or termites, 10-yr warranty',
     desc: 'Composite shutters that look exactly like real wood but completely resist rot, moisture intrusion, and termite damage. Endura Wood delivers the timeless aesthetic of natural shutters with a 10-year product warranty.',
     highlights: { Material: 'Composite', Product: 'Shutters', Warranty: '10 Years', vs: 'No Rot / Termites' },
@@ -1404,6 +1439,7 @@ const BRANDS = [
     id: 'true-fit',
     name: 'True-Fit Composite',
     cat: 'composite',
+    logo: 'https://www.pcienterprises.com/wp-content/uploads/2018/02/brand-true-fit-composite-millwork.png',
     tagline: 'On-demand ABS millwork — appliques, onlays, rosettes to 1/8 inch precision',
     desc: 'On-demand precision manufacturing in ABS composite. Appliques, onlays, and rosettes crafted to 1/8 inch accuracy. True-Fit is designed for architects and designers who need exact specification matching with no compromise on detail.',
     highlights: { Material: 'ABS Composite', Products: 'Appliques, Onlays, Rosettes', Precision: '1/8 Inch Tolerance', Model: 'On-Demand' },
@@ -1413,6 +1449,7 @@ const BRANDS = [
     id: 'thermocast',
     name: 'Thermocast PVC',
     cat: 'pvc',
+    logo: 'https://www.pcienterprises.com/wp-content/uploads/2018/02/brand-thermocast.png',
     tagline: 'PVC ceiling medallions, 3D wall panels, backsplashes — waterproof & economical',
     desc: 'Thermocast makes decorative PVC architectural elements accessible and practical. From ceiling medallions to 3D wall panels and backsplashes, everything is fully waterproof and priced for any budget.',
     highlights: { Material: 'PVC', Products: 'Medallions, Wall Panels, Backsplashes', Feature: 'Waterproof', Price: 'Economical' },
@@ -1422,6 +1459,7 @@ const BRANDS = [
     id: 'metal-millwork',
     name: 'Metal Architectural Millwork',
     cat: 'metal',
+    logo: 'https://www.pcienterprises.com/wp-content/uploads/2018/02/brand-metal-architectural-millwork-1.png',
     tagline: 'Premium steel and iron corbels, brackets, embellishments — wide styles & finishes',
     desc: 'For those who want the weight and permanence of real metal. This line features premium steel and wrought iron corbels, brackets, and decorative embellishments available in a wide variety of styles and finishes — from industrial to ornate.',
     highlights: { Material: 'Steel & Iron', Products: 'Corbels, Brackets, Embellishments', Styles: 'Wide Variety', Finishes: 'Multiple Options' },
@@ -1431,6 +1469,7 @@ const BRANDS = [
     id: 'fiberthane',
     name: 'Fiberthane',
     cat: 'fiberglass',
+    logo: 'https://www.pcienterprises.com/wp-content/uploads/2018/02/brand-fiberthane.png',
     tagline: 'Pultruded fiberglass balustrade system — 100+ baluster designs, patent pending',
     desc: 'A complete pultruded fiberglass balustrade system offering 100+ baluster designs and featuring patent-pending Quick Install brackets that dramatically cut installation time. Fiberthane combines design variety with engineering efficiency.',
     highlights: { Material: 'Pultruded Fiberglass', Product: 'Balustrade System', Designs: '100+ Balusters', Feature: 'Quick Install Brackets' },
@@ -1440,6 +1479,7 @@ const BRANDS = [
     id: 'ironcraft',
     name: 'IronCraft',
     cat: 'wood',
+    logo: 'https://www.pcienterprises.com/wp-content/uploads/2018/02/brand-ironcraft.png',
     tagline: 'Wood millwork with rustic iron inlay — 14 designs, warmth meets iron detail',
     desc: 'IronCraft fuses natural wood millwork with rustic iron inlay patterns across 14 curated designs. The result is a product that combines the warmth of traditional woodworking with the edginess of iron metalwork — a truly distinctive look.',
     highlights: { Material: 'Wood + Iron Inlay', Designs: '14 Designs', Style: 'Rustic', Combo: 'Wood Warmth + Iron Detail' },
@@ -1449,6 +1489,7 @@ const BRANDS = [
     id: 'ironcrest',
     name: 'IronCrest',
     cat: 'wood',
+    logo: 'https://www.pcienterprises.com/wp-content/uploads/2018/02/brand-ironcrest.png',
     tagline: 'Cedar/fir braces with wrought iron brackets — 18 bracket styles, custom capable',
     desc: 'IronCrest pairs cedar and fir wood braces with decorative wrought iron brackets in 18 styles, with custom capability for truly one-of-a-kind applications. Rustic yet refined — perfect for craftsman and farmhouse architectural styles.',
     highlights: { Material: 'Cedar/Fir + Iron', Bracket_Styles: '18 Iron Bracket Styles', Capability: 'Custom', Style: 'Rustic Refined' },
@@ -1458,6 +1499,7 @@ const BRANDS = [
     id: 'colonial-series',
     name: 'Colonial Series Turnings',
     cat: 'wood',
+    logo: 'https://www.pcienterprises.com/wp-content/uploads/2018/02/brand-colonial-series.png',
     tagline: 'Stock wood columns 6–24" diameter, 6–16 ft height — quick economical historic look',
     desc: 'An in-stock wood column line designed for quick availability and broad sizing flexibility. Diameters from 6 to 24 inches and heights from 6 to 16 feet make Colonial Series the go-to for classic historic architecture at an economical price.',
     highlights: { Material: 'Wood', Diameter: '6–24 Inches', Height: '6–16 Feet', Availability: 'In Stock / Quick Ship' },
@@ -1467,6 +1509,7 @@ const BRANDS = [
     id: 'premier-wood',
     name: 'Premier Wood Turnings',
     cat: 'wood',
+    logo: 'https://www.pcienterprises.com/wp-content/uploads/2018/02/brand-premier-wood-turnings.png',
     tagline: 'Finest stain and paint grade wood columns — most respected in industry',
     desc: 'The gold standard in wood columns. Premier Wood Turnings are recognized as the most well-respected wood column line in the industry. Available in any wood species in both stain and paint grades for maximum design flexibility.',
     highlights: { Material: 'Any Wood Species', Grade: 'Stain & Paint Grade', Reputation: 'Most Respected in Industry', Flexibility: 'Any Species' },
@@ -1476,6 +1519,7 @@ const BRANDS = [
     id: 'americraft',
     name: 'Americraft',
     cat: 'wood',
+    logo: 'https://www.pcienterprises.com/wp-content/uploads/2018/02/brand-americraft.png',
     tagline: 'Hand crafted real wood shutters — cedar, redwood, pine, mahogany, made to spec',
     desc: 'Handcrafted real wood shutters in cedar, redwood, pine, and mahogany — made to your exact specifications. Americraft represents the pinnacle of shutter craftsmanship, blending premium materials with artisan-level attention to detail.',
     highlights: { Material: 'Cedar, Redwood, Pine, Mahogany', Product: 'Shutters', Method: 'Hand Crafted', Spec: 'Made to Exact Spec' },
@@ -1485,6 +1529,7 @@ const BRANDS = [
     id: 'builders-choice',
     name: "Builders Choice",
     cat: 'pvc',
+    logo: 'https://www.pcienterprises.com/wp-content/uploads/2018/02/brand-builders-choice.png',
     tagline: 'Budget vinyl exterior shutters — bang for buck curb appeal, all popular sizes & styles',
     desc: "Builders Choice delivers maximum curb appeal at the most accessible price point. Vinyl exterior shutters available in all popular sizes, styles, and colors — the go-to choice for production builders focused on value.",
     highlights: { Material: 'Vinyl', Product: 'Exterior Shutters', Price: 'Budget / Value', Range: 'All Popular Sizes, Styles, Colors' },
@@ -1494,6 +1539,7 @@ const BRANDS = [
     id: 'endurathane',
     name: 'Endurathane',
     cat: 'polyurethane',
+    logo: 'https://www.pcienterprises.com/wp-content/uploads/2018/02/brand-endura-thane.png',
     tagline: "Largest polyurethane millwork line — 4,000 standard + 15,000 made-to-order, 1,000 new/yr",
     desc: "The largest polyurethane millwork line on the market. With 4,000 standard items and 15,000 made-to-order options — and 1,000 new products added every year — Endurathane offers an unmatched breadth of decorative millwork for any project at any scale.",
     highlights: { Material: 'Polyurethane', Standard_Items: '4,000 Standard', MTO_Items: '15,000 Made-to-Order', Growth: '1,000 New Products/Year' },
@@ -1533,13 +1579,17 @@ function renderGrid() {
   grid.innerHTML = filtered.map((b, i) => {
     const cat = getCat(b.cat);
     return `<div class="brand-card" data-id="${b.id}" style="animation-delay:${i * 40}ms" onclick="openModal('${b.id}')">
-      <div class="brand-card-top">
-        <div class="brand-icon" style="background:${cat.bg}">${cat.icon}</div>
-        <span class="brand-cat-badge" style="background:${cat.bg};color:${cat.color}">${cat.label}</span>
+      <div class="brand-logo-banner">
+        ${b.logo ? `<img src="${b.logo}" alt="${b.name} logo" loading="lazy" />` : `<span class="brand-logo-banner-emoji">${cat.icon}</span>`}
       </div>
-      <div class="brand-name">${b.name}</div>
-      <div class="brand-tagline">${b.tagline}</div>
-      <div class="brand-tags">${b.tags.slice(0,4).map(t => `<span class="brand-tag">${t}</span>`).join('')}</div>
+      <div class="brand-card-body">
+        <div class="brand-card-top">
+          <div class="brand-name">${b.name}</div>
+          <span class="brand-cat-badge" style="background:${cat.bg};color:${cat.color}">${cat.label}</span>
+        </div>
+        <div class="brand-tagline">${b.tagline}</div>
+        <div class="brand-tags">${b.tags.slice(0,4).map(t => `<span class="brand-tag">${t}</span>`).join('')}</div>
+      </div>
     </div>`;
   }).join('');
 }
@@ -1567,9 +1617,10 @@ function openModal(id) {
   const b = BRANDS.find(x => x.id === id);
   if (!b) return;
   const cat = getCat(b.cat);
-  document.getElementById('modalIcon').style.background = cat.bg;
-  document.getElementById('modalIcon').textContent = cat.icon;
-  document.getElementById('modalIcon').style.fontSize = '1.8rem';
+  const modalIcon = document.getElementById('modalIcon');
+  modalIcon.style.background = b.logo ? '#fff' : cat.bg;
+  modalIcon.style.fontSize = '1.8rem';
+  modalIcon.innerHTML = b.logo ? `<img src="${b.logo}" alt="${b.name} logo" style="width:100%;height:100%;object-fit:contain;" />` : cat.icon;
   document.getElementById('modalTitle').textContent = b.name;
   document.getElementById('modalCategory').textContent = cat.label;
   document.getElementById('modalDesc').textContent = b.desc;
